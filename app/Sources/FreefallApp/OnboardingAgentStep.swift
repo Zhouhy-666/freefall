@@ -228,7 +228,8 @@ extension OnboardingView {
                        value: showManual ? L10n.text("Open") : L10n.text("Closed"))
             if showManual {
                 VStack(alignment: .leading, spacing: 10) {
-                    OBSegments(label: L10n.text("Provider"), options: Self.manualProviders,
+                    OBSegments(label: L10n.text("Provider"),
+                               options: Self.manualProviders.map { (value: $0.value, title: L10n.text($0.title)) },
                                selection: Binding(get: { state.provider }, set: { pick($0) }))
                     if Self.manualProviders.contains(where: { $0.value == state.provider }) {
                         if state.provider == CustomEndpoint.providerName {

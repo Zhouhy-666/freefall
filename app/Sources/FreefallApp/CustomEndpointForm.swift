@@ -322,7 +322,7 @@ struct CustomEndpointForm: View {
                 state.applyCustomSettings()
             })
             if onboarding {
-                OBSegments(label: "Thinking", options: CustomEndpoint.Thinking.allCases.map { ($0, $0.title) }, selection: choice)
+                OBSegments(label: L10n.text("Thinking"), options: CustomEndpoint.Thinking.allCases.map { ($0, $0.title) }, selection: choice)
             } else {
                 Picker("", selection: choice) {
                     ForEach(CustomEndpoint.Thinking.allCases, id: \.self) { Text($0.title).tag($0) }
