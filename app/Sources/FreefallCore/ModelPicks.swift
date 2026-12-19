@@ -152,13 +152,13 @@ public struct ModelPicks: Equatable, Sendable {
                 return ["\(providerName): \(model) measured in the planner benchmark through another provider "
                         + "(\(Self.numbers(row))).\(unsafe)"]
             }
-            return ["\(providerName): not measured yet in the planner benchmark, so its usual default is used."]
+            return [L10n.format("%1$@: not measured yet in the planner benchmark, so its usual default is used.", String(describing: providerName))]
         }
         func line(_ title: String, _ pick: Pick?) -> String {
-            guard let pick else { return "\(title): not measured yet." }
+            guard let pick else { return "\(title): " + L10n.text("not measured yet.") }
             let why = pick.why.map { " \($0)" } ?? ""
             return "\(title): \(pick.model) (\(Self.numbers(pick))).\(why)"
         }
-        return [line("Best overall", p.bestOverall), line("Best value", p.bestValue), line("Best local", p.bestLocal)]
+        return [line(L10n.text("Best overall"), p.bestOverall), line(L10n.text("Best value"), p.bestValue), line(L10n.text("Best local"), p.bestLocal)]
     }
 }

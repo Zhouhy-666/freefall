@@ -296,7 +296,7 @@ public final class ClientSession {
             }
             if !t.start() {
                 if config.mode == .drive {
-                    events.disconnected("Drive requires Input Monitoring")
+                    events.disconnected(L10n.text("Drive requires Input Monitoring"))
                     return
                 }
                 events.log("input tap unavailable; user takeover detection is off")
@@ -367,7 +367,7 @@ public final class ClientSession {
 
     /// How long the brain has to answer session.create.
     var createdTimeout: Double = 10
-    public static let noAnswer = "The brain did not answer in time, so nothing was sent to it."
+    public static let noAnswer = L10n.text("The brain did not answer in time, so nothing was sent to it.")
 
     /// session.created arrived. The brain the app started must prove it holds
     /// the owner token first; anything else listening on its port gets no
@@ -419,7 +419,7 @@ public final class ClientSession {
                 self?.events.log(e)
                 if e.contains("target app exited") { self?.capturing = false }
                 if e == ScreenCapturer.needsAccessibility {
-                    self?.overlay?.model.showError("Allow Accessibility to share the screen")
+                    self?.overlay?.model.showError(L10n.text("Allow Accessibility to share the screen"))
                     self?.events.error(ErrorEvent(code: "accessibility", message: e))
                 }
             }
@@ -450,7 +450,7 @@ public final class ClientSession {
         } else if cause.domain == "Freefall", cause.code == 2 {
             message = source.options.targetApp == nil ? "Choose an app to share" : "Show the shared app's window"
         } else {
-            message = "Screen capture failed. Try reconnecting."
+            message = L10n.text("Screen capture failed. Try reconnecting.")
         }
         events.log("capture failed: \(cause.domain) (\(cause.code))")
         // Launching any app can trigger a retry in Private mode.

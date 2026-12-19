@@ -16,8 +16,13 @@ extension AppState {
     }
 
     func reportFacts(now: Date = Date()) -> DiagnosticReport.Facts {
-        let account = BrainLaunch.provider(named: provider).keyAccount
-        let key = account.map { keyIsSaved($0) ? "saved" : "missing" } ?? "not-needed"
+        let p = BrainLaunch.provider(named: provider)
+        let key: String
+        if p.keyOptional {  // Custom: many servers need no key
+            key = customKeyApplies && p.keyAccount.map(keyIsSaved) == true ? "saved" : "not-needed"
+        } else {
+            key = p.keyAccount.map { keyIsSaved($0) ? "saved" : "missing" } ?? "not-needed"
+        }
         let brainState: String = switch status {
         case .off: "off"
         case .connecting: "connecting"
@@ -44,7 +49,7 @@ extension AppState {
     }
 
     func copyReport() {
-        answerNote = pasteboard.write(diagnosticReport()) ? "Report copied" : "Could not copy"
+        answerNote = pasteboard.write(diagnosticReport()) ? L10n.text("Report copied") : L10n.text("Could not copy")
     }
 
     static func macModel() -> String {
